@@ -1,0 +1,98 @@
+.tour-card {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow 0.15s ease;
+}
+
+.tour-card:hover {
+  box-shadow: var(--shadow-float);
+}
+
+.tour-card-image-wrap {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+
+.tour-card-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tour-card-duration {
+  position: absolute;
+  top: var(--space-sm);
+  left: var(--space-sm);
+  padding: 0.25rem 0.625rem;
+  border-radius: var(--radius-full);
+  background: rgba(15, 23, 42, 0.7);
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.tour-card-body {
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  flex: 1;
+}
+
+.tour-card-title {
+  margin: 0;
+  color: var(--color-neutral);
+}
+
+.tour-card-destinations {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.tour-card-rating {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.tour-card-star {
+  font-size: 16px !important;
+  color: #f59e0b;
+  font-variation-settings: 'FILL' 1;
+}
+
+.tour-card-review-count {
+  color: var(--color-outline);
+}
+
+.tour-card-footer {
+  margin-top: auto;
+  padding-top: var(--space-sm);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.tour-card-from {
+  color: var(--color-outline);
+  display: block;
+}
+
+.tour-card-price {
+  margin: 0;
+  color: var(--color-primary);
+}
+
+.tour-card-unit {
+  color: var(--color-text-muted);
+  font-weight: 400;
+}
+
+.tour-card-cta {
+  padding: 0.5rem 0.875rem;
+  background: var(--color-surface-subtle);
+  white-space: nowrap;
+}

@@ -1,0 +1,140 @@
+.hotel-card {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.hotel-card-image-wrap {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+
+.hotel-card-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hotel-card-badge {
+  position: absolute;
+  top: var(--space-sm);
+  left: var(--space-sm);
+  padding: 0.25rem 0.625rem;
+  border-radius: var(--radius-full);
+  background: var(--color-secondary);
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.hotel-card-rating {
+  position: absolute;
+  top: var(--space-sm);
+  right: var(--space-sm);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: var(--radius-full);
+  background: var(--color-primary);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.hotel-card-rating-icon {
+  font-size: 14px !important;
+}
+
+.hotel-card-body {
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  flex: 1;
+}
+
+.hotel-card-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.hotel-card-stars {
+  display: inline-flex;
+}
+
+.hotel-card-star {
+  font-size: 14px !important;
+  color: #f59e0b;
+  font-variation-settings: 'FILL' 1;
+}
+
+.hotel-card-star-label {
+  color: var(--color-outline);
+}
+
+.hotel-card-name {
+  margin: 0.125rem 0 0;
+  color: var(--color-neutral);
+}
+
+.hotel-card-location {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.hotel-card-location-icon {
+  font-size: 14px !important;
+  color: var(--color-primary);
+}
+
+.hotel-card-facilities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin: var(--space-xs) 0 var(--space-sm);
+}
+
+.hotel-card-facility {
+  padding: 0.2rem 0.5rem;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-subtle);
+  color: var(--color-text-muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.hotel-card-footer {
+  margin-top: auto;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding-top: var(--space-sm);
+  border-top: 1px solid var(--color-border-soft);
+}
+
+.hotel-card-original-price {
+  display: block;
+  text-decoration: line-through;
+  color: var(--color-outline);
+}
+
+.hotel-card-price {
+  margin: 0;
+  color: var(--color-primary);
+}
+
+.hotel-card-unit {
+  color: var(--color-text-muted);
+  font-weight: 400;
+}
+
+.hotel-card-cta {
+  white-space: nowrap;
+}

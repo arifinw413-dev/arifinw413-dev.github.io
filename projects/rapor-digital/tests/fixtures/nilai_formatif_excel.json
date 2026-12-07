@@ -1,0 +1,259 @@
+{
+"sumber": "RAPORT PM SD kelas 2.xlsm, sheet formatif, kolom D:W dan X (nilai tersimpan Excel)",
+"cases": [
+{
+"sheet": "PA",
+"row": 12,
+"scores": [
+90,
+80
+],
+"excelAverage": 85
+},
+{
+"sheet": "PKN",
+"row": 12,
+"scores": [
+68,
+80
+],
+"excelAverage": 74
+},
+{
+"sheet": "PKN",
+"row": 13,
+"scores": [
+75
+],
+"excelAverage": 75
+},
+{
+"sheet": "BI",
+"row": 12,
+"scores": [
+70,
+80
+],
+"excelAverage": 75
+},
+{
+"sheet": "MAT",
+"row": 12,
+"scores": [
+90,
+80
+],
+"excelAverage": 85
+},
+{
+"sheet": "KRIYA",
+"row": 12,
+"scores": [
+75
+],
+"excelAverage": 75
+},
+{
+"sheet": "KRIYA",
+"row": 13,
+"scores": [
+75
+],
+"excelAverage": 75
+},
+{
+"sheet": "KRIYA",
+"row": 14,
+"scores": [
+75
+],
+"excelAverage": 75
+},
+{
+"sheet": "PJOK",
+"row": 12,
+"scores": [
+75,
+90
+],
+"excelAverage": 82.5
+},
+{
+"sheet": "PJOK",
+"row": 13,
+"scores": [
+75,
+85
+],
+"excelAverage": 80
+},
+{
+"sheet": "PJOK",
+"row": 14,
+"scores": [
+75,
+90
+],
+"excelAverage": 82.5
+},
+{
+"sheet": "PJOK",
+"row": 15,
+"scores": [
+75,
+90
+],
+"excelAverage": 82.5
+},
+{
+"sheet": "PJOK",
+"row": 16,
+"scores": [
+60
+],
+"excelAverage": 60
+},
+{
+"sheet": "PJOK",
+"row": 17,
+"scores": [
+90,
+60
+],
+"excelAverage": 75
+},
+{
+"sheet": "PJOK",
+"row": 18,
+"scores": [
+60,
+90
+],
+"excelAverage": 75
+},
+{
+"sheet": "MULOK1",
+"row": 12,
+"scores": [
+75,
+80
+],
+"excelAverage": 77.5
+},
+{
+"sheet": "MULOK1",
+"row": 13,
+"scores": [
+75,
+85
+],
+"excelAverage": 80
+},
+{
+"sheet": "MULOK1",
+"row": 14,
+"scores": [
+75,
+90
+],
+"excelAverage": 82.5
+},
+{
+"sheet": "MULOK1",
+"row": 15,
+"scores": [
+75,
+90
+],
+"excelAverage": 82.5
+},
+{
+"sheet": "MULOK1",
+"row": 16,
+"scores": [
+60
+],
+"excelAverage": 60
+},
+{
+"sheet": "MULOK1",
+"row": 17,
+"scores": [
+90,
+60
+],
+"excelAverage": 75
+},
+{
+"sheet": "MULOK1",
+"row": 18,
+"scores": [
+90,
+60
+],
+"excelAverage": 75
+},
+{
+"sheet": "MULOK2",
+"row": 12,
+"scores": [
+75,
+80
+],
+"excelAverage": 77.5
+},
+{
+"sheet": "MULOK2",
+"row": 13,
+"scores": [
+75,
+85
+],
+"excelAverage": 80
+},
+{
+"sheet": "MULOK2",
+"row": 14,
+"scores": [
+75,
+90
+],
+"excelAverage": 82.5
+},
+{
+"sheet": "MULOK2",
+"row": 15,
+"scores": [
+75,
+90
+],
+"excelAverage": 82.5
+},
+{
+"sheet": "MULOK2",
+"row": 16,
+"scores": [
+60
+],
+"excelAverage": 60
+},
+{
+"sheet": "MULOK2",
+"row": 17,
+"scores": [
+90,
+60
+],
+"excelAverage": 75
+},
+{
+"sheet": "MULOK2",
+"row": 18,
+"scores": [
+90,
+60
+],
+"excelAverage": 75
+}
+]
+}

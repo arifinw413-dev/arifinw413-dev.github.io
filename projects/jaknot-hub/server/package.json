@@ -1,0 +1,22 @@
+{
+  "name": "jaknot-hub-server",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning src/index.js",
+    "dev": "node --disable-warning=ExperimentalWarning --watch src/index.js",
+    "migrate": "node --disable-warning=ExperimentalWarning scripts/migrate.js",
+    "supplier:inspect": "node --disable-warning=ExperimentalWarning scripts/inspect-supplier.js",
+    "playwright:install": "playwright install chromium",
+    "test": "node ../scripts/run-tests.mjs test ../shared",
+    "import": "node --disable-warning=ExperimentalWarning scripts/import-cli.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "playwright": "^1.49.1"
+  }
+}

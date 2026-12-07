@@ -1,0 +1,1 @@
+Patch 2 (kumulatif, sudah memuat patch 1): menu Pricing Rules, Integrations, dan Listings berfungsi. 25 file. Pakai patch ini saja. Restart backend setelah menimpa (migrasi database baru berjalan otomatis).

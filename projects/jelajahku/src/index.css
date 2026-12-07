@@ -1,0 +1,273 @@
+/* ==========================================================================
+   JelajahKu — Design Tokens
+   Ported from the Stitch "Archipelago Horizon" design system (DESIGN.md)
+   into plain CSS custom properties, per PRD tech stack (React + CSS only).
+   ========================================================================== */
+
+:root {
+  /* Brand colors */
+  --color-primary: #0284c7;
+  --color-primary-hover: #0369a1;
+  --color-on-primary: #ffffff;
+
+  --color-secondary: #f97316; /* booking / conversion CTA only */
+  --color-secondary-hover: #ea6a0f;
+  --color-on-secondary: #ffffff;
+
+  --color-tertiary: #059669; /* success / confirmation */
+  --color-on-tertiary: #ffffff;
+
+  --color-error: #ba1a1a;
+  --color-on-error: #ffffff;
+
+  /* Neutrals / surfaces */
+  --color-neutral: #0f172a; /* primary text */
+  --color-text-muted: #3f4850;
+  --color-outline: #707881;
+  --color-border-soft: #e2e8f0;
+
+  --color-bg: #f8fafc; /* page canvas */
+  --color-surface: #ffffff; /* cards */
+  --color-surface-subtle: #f1f5f9; /* chip / hover backgrounds */
+
+  /* Elevation */
+  --shadow-card: 0px 4px 20px -2px rgba(15, 23, 42, 0.05);
+  --shadow-float: 0px 12px 32px -4px rgba(2, 132, 199, 0.08),
+    0px 4px 12px -2px rgba(15, 23, 42, 0.04);
+  --shadow-modal: 0px 24px 48px -8px rgba(15, 23, 42, 0.16);
+  --ring-focus: 0 0 0 3px rgba(2, 132, 199, 0.15);
+
+  /* Radii */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-full: 9999px;
+
+  /* Spacing */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+
+  --gutter: 1.5rem;
+  --gutter-mobile: 0.75rem;
+  --margin: 2rem;
+  --margin-mobile: 1rem;
+
+  /* Layout */
+  --container-max: 1280px;
+
+  /* Typography */
+  --font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+/* ==========================================================================
+   Reset
+   ========================================================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-family);
+  background: var(--color-bg);
+  color: var(--color-neutral);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Prices / times should use tabular numerals so columns line up */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Material Symbols icon font (loaded in index.html) */
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined';
+  font-weight: normal;
+  font-style: normal;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-feature-settings: 'liga';
+  font-feature-settings: 'liga';
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ==========================================================================
+   Type scale
+   ========================================================================== */
+
+.text-display-hero {
+  font-size: 44px;
+  font-weight: 800;
+  line-height: 52px;
+}
+.text-headline-lg {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 40px;
+}
+.text-headline-md {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 28px;
+}
+.text-headline-sm {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+}
+.text-body-lg {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 26px;
+}
+.text-body-md {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 22px;
+}
+.text-body-sm {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 18px;
+}
+.text-label-lg {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+}
+.text-label-md {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+}
+
+@media (max-width: 767px) {
+  .text-display-hero {
+    font-size: 30px;
+    line-height: 38px;
+  }
+  .text-headline-lg {
+    font-size: 24px;
+    line-height: 32px;
+  }
+}
+
+/* ==========================================================================
+   Layout helpers
+   ========================================================================== */
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--margin);
+}
+
+@media (max-width: 767px) {
+  .container {
+    padding: 0 var(--margin-mobile);
+  }
+}
+
+.section {
+  padding: var(--space-xl) 0;
+}
+
+/* App shell: keeps the footer pinned to the bottom even on short pages */
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.app-main {
+  flex: 1;
+}
+
+/* ==========================================================================
+   Primitives: buttons, chips, inputs, card shell
+   (built out fully in Phase 2 — placeholders for now)
+   ========================================================================== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  border: none;
+  border-radius: var(--radius-md);
+  padding: 0.75rem 1.5rem;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn-primary {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+.btn-primary:hover {
+  background: var(--color-primary-hover);
+}
+
+.btn-booking {
+  background: var(--color-secondary);
+  color: var(--color-on-secondary);
+}
+.btn-booking:hover {
+  background: var(--color-secondary-hover);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--color-primary);
+}
+.btn-ghost:hover {
+  background: var(--color-surface-subtle);
+}
+
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-soft);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}

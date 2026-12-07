@@ -1,0 +1,84 @@
+{
+  "_readme": [
+    "Built from two real inspection reports of jakartanotebook.com (category listing + one product page). Verify with a SMALL import first (see server/README.md).",
+    "Listing: schema.org Product JSON-LD in the page (name, sku, brand, price, image, url, availability). No CSS class names are used, because the site's classes are auto-generated and change on deploy.",
+    "Detail page: weight and package dimensions are read by their visible labels ('Berat Produk', 'Dimensi Kemasan'); specifications come from the spec table rows.",
+    "Not available on the site: stock QUANTITY (only in stock / out of stock) and a photo gallery (only one thumbnail per product is imported).",
+    "Set detail.enabled to false to import from listing pages only (faster, fewer requests, but no weight/dimensions/specifications)."
+  ],
+  "login": {
+    "loggedInSelector": null,
+    "loggedOutSelector": null
+  },
+  "listing": {
+    "itemSelector": "article[data-product-card=\"true\"]",
+    "fields": {
+      "name": {
+        "selector": "img",
+        "attribute": "alt"
+      },
+      "price": {
+        "selector": null,
+        "attribute": "text"
+      },
+      "url": {
+        "selector": "a",
+        "attribute": "href"
+      },
+      "image": {
+        "selector": "img",
+        "attribute": "src"
+      },
+      "stock": {
+        "selector": null,
+        "attribute": "text"
+      },
+      "brand": {
+        "selector": null,
+        "attribute": "text"
+      },
+      "sku": {
+        "selector": null,
+        "attribute": "text"
+      }
+    },
+    "skuFromUrlRegex": null,
+    "jsonLd": {
+      "enabled": true
+    }
+  },
+  "pagination": {
+    "pageParam": "page",
+    "nextSelector": null
+  },
+  "detail": {
+    "enabled": true,
+    "jsonLd": {
+      "enabled": false
+    },
+    "labelPairs": [
+      {
+        "label": "Berat Produk",
+        "field": "weight"
+      },
+      {
+        "label": "Dimensi Kemasan",
+        "field": "dimensions"
+      }
+    ],
+    "fields": {
+      "specRowSelector": "table[class*=\"Table__StyledTable\"] tr",
+      "specKeySelector": "td:first-child",
+      "specValueSelector": "td:nth-child(2)",
+      "images": {
+        "selector": "[role=\"option\"] img[alt^=\"Gambar produk\"]",
+        "attribute": "src",
+        "all": true
+      }
+    },
+    "imageRewrite": {
+      "from": "/thumbnail/",
+      "to": "/original/"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "compilerOptions": {
+    "target": "ES2022", "module": "ESNext", "moduleResolution": "Bundler", "lib": ["ES2022", "DOM"],
+    "strict": true, "noUncheckedIndexedAccess": false, "noEmit": true,
+    "allowImportingTsExtensions": true, "skipLibCheck": true, "types": []
+  },
+  "include": ["src/lib/students/**/*.ts", "src/lib/scores/**/*.ts", "src/lib/results/*.ts", "src/lib/supabase/env.ts", "src/lib/ocr/*.ts", "src/lib/diagnose.ts", "src/lib/assistant/*.ts"]
+}

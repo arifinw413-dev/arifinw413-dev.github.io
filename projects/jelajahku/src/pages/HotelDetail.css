@@ -1,0 +1,172 @@
+.hotel-detail-not-found {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.hotel-detail-back {
+  display: inline-block;
+  margin-bottom: var(--space-md);
+  color: var(--color-text-muted);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.hotel-detail-hero {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  margin-bottom: var(--space-lg);
+  height: 260px;
+}
+
+.hotel-detail-hero-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hotel-detail-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--gutter);
+}
+
+.hotel-detail-badge {
+  display: inline-block;
+  margin-bottom: var(--space-xs);
+  padding: 0.25rem 0.625rem;
+  border-radius: var(--radius-full);
+  background: var(--color-secondary);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.hotel-detail-title {
+  margin: 0 0 var(--space-xs);
+  color: var(--color-neutral);
+}
+
+.hotel-detail-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-xs);
+}
+
+.hotel-detail-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-weight: 700;
+  color: var(--color-neutral);
+}
+
+.hotel-detail-star {
+  font-size: 18px !important;
+  color: #f59e0b;
+  font-variation-settings: 'FILL' 1;
+}
+
+.hotel-detail-review-count {
+  color: var(--color-outline);
+  font-weight: 400;
+  margin-left: 0.25rem;
+}
+
+.hotel-detail-meta-sep {
+  color: var(--color-outline);
+}
+
+.hotel-detail-location {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin: 0 0 var(--space-lg);
+  color: var(--color-text-muted);
+}
+
+.hotel-detail-location-icon {
+  font-size: 18px !important;
+  color: var(--color-primary);
+}
+
+.hotel-detail-section {
+  margin-bottom: var(--space-lg);
+}
+
+.hotel-detail-section h2 {
+  margin: 0 0 var(--space-sm);
+}
+
+.hotel-detail-description {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.hotel-detail-facilities {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-sm);
+}
+
+.hotel-detail-facility {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: var(--space-sm);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-subtle);
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+
+.hotel-detail-facility-icon {
+  font-size: 20px !important;
+  color: var(--color-primary);
+}
+
+.hotel-detail-booking-card {
+  padding: var(--space-lg);
+  height: fit-content;
+}
+
+.hotel-detail-original-price {
+  display: block;
+  text-decoration: line-through;
+  color: var(--color-outline);
+}
+
+.hotel-detail-price {
+  margin: 0.125rem 0 0;
+  color: var(--color-primary);
+}
+
+.hotel-detail-price-unit {
+  color: var(--color-text-muted);
+  font-weight: 400;
+}
+
+.hotel-detail-price-note {
+  margin: 0.25rem 0 var(--space-md);
+  color: var(--color-outline);
+}
+
+.hotel-detail-cta {
+  width: 100%;
+}
+
+@media (min-width: 1024px) {
+  .hotel-detail-hero {
+    height: 380px;
+  }
+  .hotel-detail-layout {
+    grid-template-columns: 1fr 320px;
+  }
+  .hotel-detail-booking-card {
+    position: sticky;
+    top: 96px;
+  }
+}

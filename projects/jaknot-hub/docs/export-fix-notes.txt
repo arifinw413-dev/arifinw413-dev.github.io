@@ -1,0 +1,2 @@
+Perbaikan: di mode backend, "Import to Shopee" demo tidak lagi mengunci kotak centang; tombol baru TikTok file / Shopee file membuat file Excel mass-upload.
+File src/components/products/TikTokExportDialog.jsx sudah tidak dipakai dan boleh dihapus.

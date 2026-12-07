@@ -1,0 +1,118 @@
+.flights-header {
+  margin: 0;
+  color: var(--color-neutral);
+}
+
+.flights-subheader {
+  margin: 0.25rem 0 var(--space-lg);
+  color: var(--color-text-muted);
+}
+
+.flights-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--gutter-mobile);
+  align-items: start;
+}
+
+.flights-sidebar {
+  padding: var(--space-md);
+  position: static;
+}
+
+.flights-sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-md);
+}
+
+.flights-sidebar-header h3 {
+  margin: 0;
+}
+
+.flights-reset {
+  background: none;
+  border: none;
+  color: var(--color-primary);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.flights-results {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.flights-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.flights-count {
+  color: var(--color-text-muted);
+}
+
+.flights-sort {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+.flights-sort-btn {
+  padding: 0.5rem var(--space-md);
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-border-soft);
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.flights-sort-btn-active {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.flights-state-message {
+  padding: var(--space-xl) var(--space-md);
+  text-align: center;
+  border-radius: var(--radius-lg);
+  border: 1px dashed var(--color-border-soft);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+  color: var(--color-text-muted);
+}
+
+.flights-state-icon {
+  font-size: 40px !important;
+  color: var(--color-primary);
+}
+
+.flights-state-emoji {
+  font-size: 40px;
+}
+
+@media (min-width: 768px) {
+  .flights-layout {
+    grid-template-columns: 280px 1fr;
+    gap: var(--gutter);
+  }
+  .flights-sidebar {
+    position: sticky;
+    top: 96px;
+  }
+  .flights-toolbar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}

@@ -1,0 +1,196 @@
+--- a/server/src/config.js
++++ b/server/src/config.js
+@@ -37,6 +37,17 @@
+     } catch { errors.push('SUPPLIER_BASE_URL is not a valid http(s) URL'); }
+   }
+   const limitMax = Math.min(num(env.SUPPLIER_IMPORT_LIMIT_MAX, 100), 100);
++
++  // Local AI (Ollama). Sized for a small machine (8 GB RAM, no GPU): small model, small context, bounded answers.
++  const clamp = (v, lo, hi, d) => Math.min(hi, Math.max(lo, num(v, d)));
++  let ollamaBase = 'http://127.0.0.1:11434';
++  if (env.OLLAMA_BASE_URL) {
++    try {
++      const u = new URL(env.OLLAMA_BASE_URL);
++      if (!/^https?:$/.test(u.protocol)) throw new Error('protocol');
++      ollamaBase = env.OLLAMA_BASE_URL.replace(/\/$/, '');
++    } catch { errors.push('OLLAMA_BASE_URL is not a valid http(s) URL'); }
++  }
+   if (errors.length) throw new Error(`Invalid configuration:\n- ${errors.join('\n- ')}`);
+ 
+   return {
+@@ -58,6 +69,14 @@
+       selectorsFile: abs(env.SUPPLIER_SELECTORS_FILE || './config/supplier.selectors.json'),
+       headless: false, // the user must see the window to log in
+     },
++    ai: {
++      baseUrl: ollamaBase,
++      model: (env.OLLAMA_MODEL || 'qwen3.5:4b').trim(),
++      timeoutMs: clamp(env.OLLAMA_TIMEOUT_MS, 5000, 600000, 120000),
++      numCtx: clamp(env.OLLAMA_NUM_CTX, 1024, 16384, 4096),
++      maxTokens: clamp(env.OLLAMA_MAX_TOKENS, 100, 2000, 700),
++      maxMessageChars: clamp(env.AI_MAX_MESSAGE_CHARS, 100, 4000, 2000),
++    },
+     tiktok: { templatesDir: abs(env.TIKTOK_TEMPLATES_DIR || './templates') },
+     pricing: {
+       markupPct: markup,
+--- a/server/src/handlers.js
++++ b/server/src/handlers.js
+@@ -5,13 +5,17 @@
+ import { missingSelectors } from './supplier/selectors.js';
+ import { createSettingsRepo } from './db/settingsRepo.js';
+ import { CHANNEL_VALUES } from './export/shopeeExport.js';
++import { createOllamaClient } from './ai/ollamaClient.js';
++import { createAiService } from './ai/aiService.js';
+ 
+ /**
+  * Framework-free request handlers: ({ query, params, body }) -> { status?, body }.
+  * Express only adapts them (see app.js), so they can be tested without an HTTP server.
+  */
+-export function createHandlers({ config, db, productRepo, importRepo, connector, importer, getSelectors, tiktok, shopee, settingsRepo: givenSettings, version = '0.1.0', startedAt = Date.now() }) {
++export function createHandlers({ config, db, productRepo, importRepo, connector, importer, getSelectors, tiktok, shopee, settingsRepo: givenSettings, ai: givenAi, version = '0.1.0', startedAt = Date.now() }) {
+   const settingsRepo = givenSettings ?? createSettingsRepo(db, config);
++  // Local AI analyst (read-only). Created lazily-safe: nothing contacts Ollama until a request arrives.
++  const ai = givenAi ?? createAiService({ client: createOllamaClient(config.ai), productRepo, settingsRepo });
+   // The price shown in the catalog list is the Shopee target price, using the owner's Shopee settings.
+   const priced = (p) => ({
+     ...p,
+@@ -291,6 +295,30 @@
+       return { body: { settings: settingsRepo.update(patch) } };
+     },
+ 
++    /** Always answers 200 with the state: the UI shows "Ollama not running" instead of an error page. */
++    async aiHealth() { return { body: await ai.health() }; },
++
++    async aiChat({ body }) {
++      const v = createValidator();
++      const b = body && typeof body === 'object' ? body : {};
++      const max = config.ai.maxMessageChars;
++      const message = v.str(b.message, 'message', { max, required: true });
++      if (message === '') v.fail('message', 'is required (a blank message is not allowed)'); // whitespace-only is trimmed to ''
++      let history = [];
++      if (b.history !== undefined) {
++        if (!Array.isArray(b.history) || b.history.length > 20) v.fail('history', 'must be a list of at most 20 messages');
++        else {
++          history = b.history.map((h, i) => {
++            const role = v.oneOf(h?.role, `history[${i}].role`, ['user', 'assistant'], undefined);
++            if (!role) v.fail(`history[${i}].role`, 'must be "user" or "assistant"');
++            return { role, content: v.str(h?.content, `history[${i}].content`, { max, required: true }) };
++          });
++        }
++      }
++      v.done();
++      return { body: await ai.chat({ message, history }) };
++    },
++
+     importStatus() { return { body: { job: importer.status(), latestJob: importRepo.latest() } }; },
+     importCancel() { return { status: 202, body: { job: importer.cancel() } }; },
+   };
+--- a/server/src/app.js
++++ b/server/src/app.js
+@@ -62,6 +62,8 @@
+   app.get('/api/export/tiktok/requirements', wrap(h.exportRequirements));
+   app.post('/api/export/tiktok/suggest', wrap(h.exportSuggest));
+   app.post('/api/export/tiktok', wrap(h.exportTikTok));
++  app.get('/api/ai/health', wrap(h.aiHealth));
++  app.post('/api/ai/chat', wrap(h.aiChat));
+   app.get('/api/supplier/status', wrap(h.supplierStatus));
+   app.post('/api/supplier/connect', wrap(h.supplierConnect));
+   app.post('/api/supplier/disconnect', wrap(h.supplierDisconnect));
+--- a/server/src/index.js
++++ b/server/src/index.js
+@@ -12,6 +12,8 @@
+ import { createShopeeLibrary } from './export/shopeeTemplate.js';
+ import { createShopeeExporter } from './export/shopeeExport.js';
+ import { createSettingsRepo } from './db/settingsRepo.js';
++import { createOllamaClient } from './ai/ollamaClient.js';
++import { createAiService } from './ai/aiService.js';
+ import { createApp } from './app.js';
+ 
+ const [major, minor] = process.versions.node.split('.').map(Number);
+@@ -45,7 +47,9 @@
+ const tiktok = createTikTokExporter({ library: createTemplateLibrary(config.tiktok.templatesDir), productRepo, config });
+ const shopee = createShopeeExporter({ library: createShopeeLibrary(config.tiktok.templatesDir), productRepo });
+ const settingsRepo = createSettingsRepo(db, config);
+-const app = createApp({ config, db, productRepo, importRepo, connector, importer, getSelectors, tiktok, shopee, settingsRepo, logger });
++// Local AI analyst: read-only, and Ollama is only contacted when a request arrives (never at startup).
++const ai = createAiService({ client: createOllamaClient(config.ai), productRepo, settingsRepo });
++const app = createApp({ config, db, productRepo, importRepo, connector, importer, getSelectors, tiktok, shopee, settingsRepo, ai, logger });
+ const server = app.listen(config.port, config.host, () => logger.info('JAKNOT HUB API listening', { url: `http://${config.host}:${config.port}`, database: config.databasePath, supplierConfigured: !!config.supplier.baseUrl }));
+ 
+ const shutdown = async (sig) => {
+--- a/src/services/apiClient.js
++++ b/src/services/apiClient.js
+@@ -14,12 +14,13 @@
+   }
+ }
+ 
+-async function request(method, path, { body, query } = {}) {
++async function request(method, path, { body, query, timeoutMs } = {}) {
+   const qs = query ? `?${new URLSearchParams(Object.entries(query).filter(([, v]) => v !== undefined && v !== '' && v !== null))}` : '';
+   let res;
+   try {
+-    res = await fetch(`${BASE}${path}${qs}`, { method, headers: body ? { 'Content-Type': 'application/json' } : undefined, body: body ? JSON.stringify(body) : undefined });
+-  } catch {
++    res = await fetch(`${BASE}${path}${qs}`, { method, headers: body ? { 'Content-Type': 'application/json' } : undefined, body: body ? JSON.stringify(body) : undefined, signal: timeoutMs ? AbortSignal.timeout(timeoutMs) : undefined });
++  } catch (e) {
++    if (e?.name === 'TimeoutError') throw new ApiError(0, 'TIMEOUT', 'Permintaan terlalu lama. Coba lagi dengan pertanyaan yang lebih singkat.');
+     throw new ApiError(0, 'NETWORK', 'Cannot reach the backend. Start it with "npm run dev" inside the server folder.');
+   }
+   let json = null;
+@@ -62,6 +63,9 @@
+   },
+   products: (query) => request('GET', '/products', { query }),
+   productStats: () => request('GET', '/products/stats'),
++  // Local AI analyst (read-only). The browser only talks to this backend, never to Ollama.
++  aiHealth: () => request('GET', '/ai/health'),
++  aiChat: (message, history) => request('POST', '/ai/chat', { body: { message, ...(history?.length ? { history } : {}) }, timeoutMs: 180000 }),
+   categories: () => request('GET', '/categories'),
+   supplierStatus: () => request('GET', '/supplier/status'),
+   connect: (confirmLoggedIn = false) => request('POST', '/supplier/connect', { body: { confirmLoggedIn } }),
+--- a/src/components/common/Icon.jsx
++++ b/src/components/common/Icon.jsx
+@@ -1,10 +1,10 @@
+ import {
+   LayoutDashboard, Boxes, Package, Store, Calculator, Activity, Receipt,
+-  Truck, BarChart3, PiggyBank, Plug, Settings,
++  Truck, BarChart3, PiggyBank, Plug, Settings, Bot,
+ } from 'lucide-react';
+ 
+ /** Resolves the icon names used in data/navigation.js. */
+-const MAP = { LayoutDashboard, Boxes, Package, Store, Calculator, Activity, Receipt, Truck, BarChart3, PiggyBank, Plug, Settings };
++const MAP = { LayoutDashboard, Boxes, Package, Store, Calculator, Activity, Receipt, Truck, BarChart3, PiggyBank, Plug, Settings, Bot };
+ 
+ export default function Icon({ name, size = 18, className }) {
+   const Cmp = MAP[name] || Package;
+--- a/src/data/navigation.js
++++ b/src/data/navigation.js
+@@ -2,7 +2,10 @@
+ export const navSections = [
+   {
+     title: 'Overview',
+-    items: [{ label: 'Dashboard', path: '/', icon: 'LayoutDashboard', ready: true }],
++    items: [
++      { label: 'Dashboard', path: '/', icon: 'LayoutDashboard', ready: true },
++      { label: 'AI Assistant', path: '/ai-assistant', icon: 'Bot', ready: true },
++    ],
+   },
+   {
+     title: 'Catalog',
+--- a/src/routes/index.jsx
++++ b/src/routes/index.jsx
+@@ -6,6 +6,7 @@
+ import MyProducts from '../pages/MyProducts';
+ import InventorySync from '../pages/InventorySync';
+ import Settings from '../pages/Settings';
++import AIAssistant from '../pages/AIAssistant';
+ import ComingSoon from '../pages/ComingSoon';
+ import NotFound from '../pages/NotFound';
+ import { navSections } from '../data/navigation';
+@@ -22,6 +23,7 @@
+         <Route path="products" element={<MyProducts />} />
+         <Route path="inventory" element={<InventorySync />} />
+         <Route path="settings" element={<Settings />} />
++        <Route path="ai-assistant" element={<AIAssistant />} />
+         {placeholderPaths.map((path) => (
+           <Route key={path} path={path.slice(1)} element={<ComingSoon />} />
+         ))}

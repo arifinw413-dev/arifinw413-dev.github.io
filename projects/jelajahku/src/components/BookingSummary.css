@@ -1,0 +1,45 @@
+.booking-summary {
+  padding: var(--space-lg);
+  height: fit-content;
+}
+
+.booking-summary-title {
+  margin: 0 0 var(--space-md);
+}
+
+.booking-summary-product {
+  padding-bottom: var(--space-md);
+  margin-bottom: var(--space-md);
+  border-bottom: 1px solid var(--color-border-soft);
+}
+
+.booking-summary-product-name {
+  margin: 0;
+  color: var(--color-neutral);
+}
+
+.booking-summary-product-subtitle {
+  margin: 0.125rem 0 0;
+  color: var(--color-text-muted);
+}
+
+.booking-summary-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-sm);
+  color: var(--color-text-muted);
+}
+
+.booking-summary-total-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: var(--space-md);
+  margin-top: var(--space-sm);
+  border-top: 1px solid var(--color-border-soft);
+}
+
+.booking-summary-total {
+  color: var(--color-primary);
+}

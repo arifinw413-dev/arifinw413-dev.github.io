@@ -1,0 +1,2 @@
+Perbaikan AI Assistant: think:false untuk model qwen3, retry tanpa think, pesan error lebih jelas, dan perbaikan db.test.js (migrasi 005).
+Timpa 3 file ini di folder proyek utama, lalu restart backend.

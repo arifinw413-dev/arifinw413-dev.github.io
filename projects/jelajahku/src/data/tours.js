@@ -1,0 +1,231 @@
+// Tour packages — used by both the Tours listing (/tours) and the homepage
+// "Paket Tour Pilihan" section. Full itinerary/included/excluded fields are
+// used on the Tour Detail page (/tours/:id).
+const tours = [
+  {
+    id: 'explore-bali',
+    title: 'Explore Bali: Pesona Pantai, Budaya & Ubud Eksotis',
+    shortTitle: 'Explore Bali',
+    category: 'Indonesia',
+    duration: '3 Hari 2 Malam',
+    destinations: ['Kuta', 'Ubud', 'Uluwatu'],
+    rating: 4.9,
+    reviewCount: 340,
+    price: 2499000,
+    originalPrice: 3120000,
+    discountLabel: 'Hemat 20%',
+    heroImage: 'https://placehold.co/1200x700/0284C7/FFFFFF?text=Explore+Bali',
+    gallery: [
+      'https://placehold.co/400x300/0369A1/FFFFFF?text=Uluwatu',
+      'https://placehold.co/400x300/059669/FFFFFF?text=Ubud',
+    ],
+    description:
+      'Rasakan perpaduan keindahan alam pantai tropis dan kedalaman tradisi sakral Pulau Dewata tanpa repot. Tour 3 Hari 2 Malam ini dirancang istimewa untuk pengalaman liburan berkelas, fleksibel, dan penuh momen tak terlupakan.',
+    itinerary: [
+      {
+        day: 1,
+        title: 'Kedatangan Hangat & Sunset Romantis Seminyak',
+        note: 'Makan Malam (Seafood)',
+        activities: [
+          'Penjemputan dari Bandara Ngurah Rai',
+          'Check-in Hotel Bintang 4 di Kuta',
+          'Sunset Spektakuler Seminyak',
+          'Santap Malam Seafood Jimbaran',
+        ],
+      },
+      {
+        day: 2,
+        title: 'Eksplorasi Ubud: Tradisional, Terasering & Kesenian',
+        note: 'Sarapan & Makan Siang',
+        activities: [
+          'Sawah Bertingkat Tegallalang',
+          'Hutan Lindung Monkey Forest',
+          'Desa Budaya Celuk & Mas',
+          'Agrowisata Kopi Luwak',
+        ],
+      },
+      {
+        day: 3,
+        title: 'Pura Uluwatu di Tebing Karang & Belanja Oleh-oleh',
+        note: 'Sarapan Hotel',
+        activities: ['Pura Luhur Uluwatu', 'Pusat Oleh-oleh Krisna Bali', 'Transfer Menuju Bandara'],
+      },
+    ],
+    included: [
+      'Transportasi AC pribadi eksklusif selama 3 hari penuh',
+      'Hotel bintang 4 selama 2 malam + Sarapan',
+      'Tour Guide bersertifikat lokal',
+      'Tiket masuk seluruh destinasi & pura',
+      'Air mineral harian selama perjalanan',
+      '1x Makan malam romantis Jimbaran Seafood set menu',
+    ],
+    excluded: [
+      'Tiket pesawat pergi-pulang ke/dari Denpasar Bali',
+      'Pengeluaran pribadi (laundry, minibar, belanja)',
+      'Tipping sukarela untuk supir dan pemandu wisata',
+      'Asuransi perjalanan komprehensif (opsional tambahan)',
+    ],
+  },
+  {
+    id: 'explore-yogyakarta',
+    title: 'Explore Yogyakarta: Candi, Budaya & Kuliner Legendaris',
+    shortTitle: 'Explore Yogyakarta',
+    category: 'Indonesia',
+    duration: '3 Hari 2 Malam',
+    destinations: ['Malioboro', 'Borobudur', 'Prambanan'],
+    rating: 4.7,
+    reviewCount: 215,
+    price: 1899000,
+    originalPrice: 2299000,
+    discountLabel: 'Hemat 17%',
+    heroImage: 'https://placehold.co/1200x700/0369A1/FFFFFF?text=Explore+Yogyakarta',
+    gallery: [
+      'https://placehold.co/400x300/0284C7/FFFFFF?text=Borobudur',
+      'https://placehold.co/400x300/059669/FFFFFF?text=Malioboro',
+    ],
+    description:
+      'Jelajahi warisan budaya Yogyakarta, dari candi bersejarah hingga jalanan Malioboro yang selalu hidup, dilengkapi wisata kuliner khas Jawa.',
+    itinerary: [
+      {
+        day: 1,
+        title: 'Tiba di Yogyakarta & Malam di Malioboro',
+        note: 'Makan Malam',
+        activities: ['Penjemputan di Bandara/Stasiun', 'Check-in Hotel', 'Jalan-jalan Malam Malioboro'],
+      },
+      {
+        day: 2,
+        title: 'Warisan Candi: Borobudur & Prambanan',
+        note: 'Sarapan & Makan Siang',
+        activities: ['Sunrise di Candi Borobudur', 'Candi Prambanan', 'Kuliner Gudeg Khas Jogja'],
+      },
+      {
+        day: 3,
+        title: 'Keraton & Oleh-oleh',
+        note: 'Sarapan Hotel',
+        activities: ['Keraton Yogyakarta', 'Pasar Beringharjo', 'Transfer ke Bandara/Stasiun'],
+      },
+    ],
+    included: [
+      'Transportasi AC selama tour',
+      'Hotel bintang 3 selama 2 malam + Sarapan',
+      'Tour Guide lokal',
+      'Tiket masuk Borobudur & Prambanan',
+      'Air mineral harian',
+    ],
+    excluded: ['Tiket pesawat/kereta pergi-pulang', 'Pengeluaran pribadi', 'Tipping supir dan pemandu wisata'],
+  },
+  {
+    id: 'tokyo-adventure',
+    title: 'Tokyo Adventure: Kota Modern & Pesona Tradisional',
+    shortTitle: 'Tokyo Adventure',
+    category: 'Asia',
+    duration: '5 Hari 4 Malam',
+    destinations: ['Shibuya', 'Asakusa', 'Mt. Fuji'],
+    rating: 4.8,
+    reviewCount: 178,
+    price: 8999000,
+    originalPrice: 10499000,
+    discountLabel: 'Hemat 14%',
+    heroImage: 'https://placehold.co/1200x700/0F172A/FFFFFF?text=Tokyo+Adventure',
+    gallery: [
+      'https://placehold.co/400x300/0284C7/FFFFFF?text=Shibuya',
+      'https://placehold.co/400x300/0369A1/FFFFFF?text=Mt+Fuji',
+    ],
+    description:
+      'Nikmati perpaduan kota metropolitan Tokyo yang serba cepat dengan ketenangan Gunung Fuji dan kuil-kuil bersejarah di Asakusa.',
+    itinerary: [
+      {
+        day: 1,
+        title: 'Kedatangan di Tokyo',
+        note: 'Makan Malam',
+        activities: ['Penjemputan Bandara Narita/Haneda', 'Check-in Hotel', 'Malam di Shinjuku'],
+      },
+      {
+        day: 2,
+        title: 'Modern Tokyo',
+        note: 'Sarapan',
+        activities: ['Shibuya Crossing', 'Harajuku', 'Tokyo Tower'],
+      },
+      {
+        day: 3,
+        title: 'Tradisi Asakusa',
+        note: 'Sarapan',
+        activities: ['Kuil Senso-ji', 'Nakamise Street', 'Sungai Sumida'],
+      },
+      {
+        day: 4,
+        title: 'Day Trip Gunung Fuji',
+        note: 'Sarapan & Makan Siang',
+        activities: ['Danau Kawaguchiko', 'Spot Foto Mt. Fuji', 'Onsen (opsional)'],
+      },
+      {
+        day: 5,
+        title: 'Belanja & Kepulangan',
+        note: 'Sarapan Hotel',
+        activities: ['Ginza Shopping District', 'Transfer ke Bandara'],
+      },
+    ],
+    included: [
+      'Transportasi selama tour (kereta lokal + bus)',
+      'Hotel bintang 4 selama 4 malam + Sarapan',
+      'Tour Guide berbahasa Indonesia/Inggris',
+      'Tiket masuk destinasi utama',
+    ],
+    excluded: ['Tiket pesawat pergi-pulang', 'Visa Jepang', 'Pengeluaran pribadi', 'Tipping pemandu wisata'],
+  },
+  {
+    id: 'bangkok-experience',
+    title: 'Bangkok Experience: Kuil, Pasar & Kuliner Jalanan',
+    shortTitle: 'Bangkok Experience',
+    category: 'Asia',
+    duration: '4 Hari 3 Malam',
+    destinations: ['Wat Arun', 'Grand Palace', 'Chatuchak'],
+    rating: 4.6,
+    reviewCount: 132,
+    price: 4999000,
+    originalPrice: 5799000,
+    discountLabel: 'Hemat 14%',
+    heroImage: 'https://placehold.co/1200x700/059669/FFFFFF?text=Bangkok+Experience',
+    gallery: [
+      'https://placehold.co/400x300/0284C7/FFFFFF?text=Wat+Arun',
+      'https://placehold.co/400x300/0369A1/FFFFFF?text=Chatuchak',
+    ],
+    description:
+      'Telusuri keindahan kuil-kuil emas Bangkok, semaraknya pasar Chatuchak, hingga kelezatan kuliner jalanan Thailand yang mendunia.',
+    itinerary: [
+      {
+        day: 1,
+        title: 'Tiba di Bangkok',
+        note: 'Makan Malam',
+        activities: ['Penjemputan Bandara Suvarnabhumi', 'Check-in Hotel', 'Kuliner Malam Khao San Road'],
+      },
+      {
+        day: 2,
+        title: 'Kuil & Istana',
+        note: 'Sarapan',
+        activities: ['Grand Palace', 'Wat Arun', 'Wat Pho'],
+      },
+      {
+        day: 3,
+        title: 'Pasar & Belanja',
+        note: 'Sarapan',
+        activities: ['Pasar Chatuchak', 'Icon Siam', 'Sungai Chao Phraya'],
+      },
+      {
+        day: 4,
+        title: 'Waktu Bebas & Kepulangan',
+        note: 'Sarapan Hotel',
+        activities: ['Waktu bebas / oleh-oleh', 'Transfer ke Bandara'],
+      },
+    ],
+    included: [
+      'Transportasi AC selama tour',
+      'Hotel bintang 3 selama 3 malam + Sarapan',
+      'Tour Guide lokal',
+      'Tiket masuk destinasi utama',
+    ],
+    excluded: ['Tiket pesawat pergi-pulang', 'Pengeluaran pribadi', 'Tipping supir dan pemandu wisata'],
+  },
+];
+
+export default tours;

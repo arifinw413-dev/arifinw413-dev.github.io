@@ -1,0 +1,179 @@
+.flight-card {
+  position: relative;
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.flight-card-badge {
+  position: absolute;
+  top: 0;
+  right: var(--space-md);
+  transform: translateY(-50%);
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-full);
+  background: var(--color-secondary);
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.flight-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.flight-card-airline {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.flight-card-airline-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-subtle);
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(45deg);
+}
+
+.flight-card-airline-name {
+  margin: 0;
+  color: var(--color-neutral);
+}
+
+.flight-card-aircraft {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.flight-card-code {
+  color: var(--color-outline);
+}
+
+.flight-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding-top: var(--space-sm);
+  border-top: 1px solid var(--color-border-soft);
+}
+
+.flight-card-route {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.flight-card-time {
+  margin: 0;
+  color: var(--color-neutral);
+}
+
+.flight-card-airport {
+  margin: 0;
+  font-weight: 700;
+  color: var(--color-text-muted);
+}
+
+.flight-card-airport-name {
+  margin: 0;
+  color: var(--color-outline);
+}
+
+.flight-card-duration {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.125rem;
+  color: var(--color-text-muted);
+}
+
+.flight-card-line {
+  width: 100%;
+  max-width: 140px;
+  border-top: 1px dashed var(--color-border-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flight-card-plane-icon {
+  font-size: 16px !important;
+  color: var(--color-primary);
+  background: var(--color-surface);
+  transform: rotate(90deg);
+}
+
+.flight-card-transit {
+  color: var(--color-outline);
+}
+
+.flight-card-price-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.125rem;
+}
+
+.flight-card-from {
+  color: var(--color-outline);
+}
+
+.flight-card-price {
+  margin: 0;
+  color: var(--color-primary);
+}
+
+.flight-card-price-note {
+  color: var(--color-outline);
+  margin-bottom: var(--space-sm);
+}
+
+.flight-card-cta {
+  width: 100%;
+}
+
+.flight-card-amenities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+.flight-card-amenity {
+  padding: 0.25rem 0.625rem;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-subtle);
+  color: var(--color-text-muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+@media (min-width: 640px) {
+  .flight-card-body {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .flight-card-route {
+    flex: 1;
+  }
+  .flight-card-price-block {
+    align-items: flex-end;
+    text-align: right;
+  }
+  .flight-card-cta {
+    width: auto;
+    padding-left: var(--space-lg);
+    padding-right: var(--space-lg);
+  }
+}

@@ -1,0 +1,129 @@
+.hotels-header {
+  margin: 0;
+  color: var(--color-neutral);
+}
+
+.hotels-subheader {
+  margin: 0.25rem 0 var(--space-lg);
+  color: var(--color-text-muted);
+}
+
+.hotels-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--gutter-mobile);
+  align-items: start;
+}
+
+.hotels-sidebar {
+  padding: var(--space-md);
+}
+
+.hotels-sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-md);
+}
+
+.hotels-sidebar-header h3 {
+  margin: 0;
+}
+
+.hotels-reset {
+  background: none;
+  border: none;
+  color: var(--color-primary);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.hotels-results {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.hotels-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.hotels-count {
+  color: var(--color-text-muted);
+}
+
+.hotels-sort {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+.hotels-sort-btn {
+  padding: 0.5rem var(--space-md);
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-border-soft);
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.hotels-sort-btn-active {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.hotels-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--gutter-mobile);
+}
+
+.hotels-state-message {
+  padding: var(--space-xl) var(--space-md);
+  text-align: center;
+  border-radius: var(--radius-lg);
+  border: 1px dashed var(--color-border-soft);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+  color: var(--color-text-muted);
+}
+
+.hotels-state-icon {
+  font-size: 40px !important;
+  color: var(--color-primary);
+}
+
+.hotels-state-emoji {
+  font-size: 40px;
+}
+
+@media (min-width: 640px) {
+  .hotels-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 768px) {
+  .hotels-layout {
+    grid-template-columns: 280px 1fr;
+    gap: var(--gutter);
+  }
+  .hotels-sidebar {
+    position: sticky;
+    top: 96px;
+  }
+  .hotels-toolbar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
