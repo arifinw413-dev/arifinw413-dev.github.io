@@ -17,6 +17,11 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
         {error && <p role="alert" className="text-sm text-red-700">Email atau kata sandi salah.</p>}
         <button className="min-h-12 rounded-xl bg-teal-700 font-semibold text-white">Masuk</button>
       </form>
+      <div className="rounded-xl border border-stone-200 bg-stone-50 p-3 text-sm text-stone-700">
+        <p className="font-semibold text-stone-900">Akun Demo (Public Review)</p>
+        <p className="mt-1">Email: <code className="rounded bg-stone-200 px-1 py-0.5 text-xs">admin@example.com</code></p>
+        <p className="mt-0.5">Kata sandi: <code className="rounded bg-stone-200 px-1 py-0.5 text-xs">123456</code></p>
+      </div>
     </main>
   );
 }
