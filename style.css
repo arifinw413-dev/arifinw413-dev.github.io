@@ -471,6 +471,17 @@ strong {
   border-color: var(--color-accent);
 }
 
+.project-thumb {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+  border-radius: calc(var(--radius) - 2px);
+  border: var(--border-w) solid var(--color-border);
+  margin-bottom: var(--space-3);
+  background-color: var(--color-bg-alt);
+}
+
 .project-number {
   font-family: var(--font-display);
   font-size: var(--fs-small);
